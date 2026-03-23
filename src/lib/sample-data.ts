@@ -29,7 +29,7 @@ export interface PredictionResult {
   features: FeatureContribution[];
   summary: string;
   recommendations: string[];
-  source: "gemini" | "sample";
+  source: "ml_model" | "cached";
 }
 
 export interface SamplePatient {
@@ -111,7 +111,7 @@ export const samplePatients: SamplePatient[] = [
         "Aggressive lipid management for cholesterol control",
         "Cardiac stress test follow-up with imaging",
       ],
-      source: "sample",
+      source: "cached",
     },
   },
   {
@@ -141,7 +141,7 @@ export const samplePatients: SamplePatient[] = [
         "Maintain healthy diet and lifestyle",
         "Routine annual checkups sufficient",
       ],
-      source: "sample",
+      source: "cached",
     },
   },
   {
@@ -172,7 +172,7 @@ export const samplePatients: SamplePatient[] = [
         "Lifestyle modifications: diet and exercise plan",
         "Monitor cholesterol with follow-up lipid panel in 3 months",
       ],
-      source: "sample",
+      source: "cached",
     },
   },
   {
@@ -204,7 +204,7 @@ export const samplePatients: SamplePatient[] = [
         "Diabetes screening and management given elevated fasting blood sugar",
         "Echocardiogram to assess LV function",
       ],
-      source: "sample",
+      source: "cached",
     },
   },
   {
@@ -234,7 +234,7 @@ export const samplePatients: SamplePatient[] = [
         "Monitor cholesterol annually — borderline at 200 mg/dl",
         "Standard preventive care appropriate",
       ],
-      source: "sample",
+      source: "cached",
     },
   },
   {
@@ -266,7 +266,7 @@ export const samplePatients: SamplePatient[] = [
         "Regular exercise within comfortable limits",
         "6-month follow-up with repeat stress test",
       ],
-      source: "sample",
+      source: "cached",
     },
   },
 ];

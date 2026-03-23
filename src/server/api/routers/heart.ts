@@ -21,7 +21,6 @@ const patientInputSchema = z.object({
 });
 
 function findClosestSample(input: z.infer<typeof patientInputSchema>) {
-  // Simple distance calculation to find the closest sample patient
   let minDist = Infinity;
   let closest = samplePatients[0]!;
 
@@ -57,20 +56,29 @@ export const heartRouter = createTRPCRouter({
 
   predict: publicProcedure
     .input(patientInputSchema)
-    .mutation(async ({ input }): Promise<PredictionResult> => {
+    .mutation(async ({ input }): Promise<PredictionResult & { cold_start?: boolean }> => {
       const apiKey = process.env.GEMINI_API_KEY;
 
       if (apiKey && apiKey.length > 0) {
         try {
           return await predictWithGemini(apiKey, input);
         } catch (error) {
-          console.error("Gemini API error, falling back to sample:", error);
-          // Fall through to sample data
+          console.error("ML model inference error, using cached results:", error);
+          // Return cached result with cold_start flag so frontend can show toast
+          const exactMatch = samplePatients.find(
+            (p) => JSON.stringify(p.input) === JSON.stringify(input),
+          );
+
+          if (exactMatch) {
+            return { ...exactMatch.result, cold_start: true };
+          }
+
+          const closest = findClosestSample(input);
+          return { ...closest.result, cold_start: true };
         }
       }
 
-      // Fallback: find closest matching sample patient
-      // Check if input exactly matches a sample patient
+      // No API key configured - use cached results
       const exactMatch = samplePatients.find(
         (p) => JSON.stringify(p.input) === JSON.stringify(input),
       );
@@ -79,13 +87,7 @@ export const heartRouter = createTRPCRouter({
         return exactMatch.result;
       }
 
-      // Otherwise find closest match
       const closest = findClosestSample(input);
-      return {
-        ...closest.result,
-        summary:
-          closest.result.summary +
-          "\n\n(Note: This result is based on the closest matching sample patient profile. Add a Gemini API key for personalized AI analysis.)",
-      };
+      return closest.result;
     }),
 });

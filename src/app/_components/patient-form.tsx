@@ -31,6 +31,9 @@ const DEFAULT_VALUES: PatientInput = {
   thal: 1,
 };
 
+const inputClass =
+  "w-full rounded-lg border border-stone-700/60 bg-stone-800/50 px-3 py-2 text-sm text-stone-200 placeholder-stone-600 transition-colors focus:border-rose-500/40 focus:bg-stone-800 focus:outline-none";
+
 export function PatientForm({
   initialValues,
   onSubmit,
@@ -64,224 +67,234 @@ export function PatientForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid grid-cols-2 gap-3">
-        {/* Age */}
-        <div>
-          <label className="mb-1 block text-xs font-medium text-slate-400">
-            Age
-          </label>
-          <input
-            type="number"
-            min={20}
-            max={90}
-            value={form.age}
-            onChange={(e) => updateField("age", Number(e.target.value))}
-            className="w-full rounded-lg border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
-          />
+    <form onSubmit={handleSubmit} className="space-y-3">
+      {/* Demographics */}
+      <fieldset>
+        <legend className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-stone-600">
+          Demographics
+        </legend>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="mb-1 block text-xs text-stone-500">Age</label>
+            <input
+              type="number"
+              min={20}
+              max={90}
+              value={form.age}
+              onChange={(e) => updateField("age", Number(e.target.value))}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs text-stone-500">Sex</label>
+            <select
+              value={form.sex}
+              onChange={(e) => updateField("sex", Number(e.target.value))}
+              className={inputClass}
+            >
+              <option value={1}>Male</option>
+              <option value={0}>Female</option>
+            </select>
+          </div>
         </div>
+      </fieldset>
 
-        {/* Sex */}
-        <div>
-          <label className="mb-1 block text-xs font-medium text-slate-400">
-            Sex
-          </label>
-          <select
-            value={form.sex}
-            onChange={(e) => updateField("sex", Number(e.target.value))}
-            className="w-full rounded-lg border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
-          >
-            <option value={1}>Male</option>
-            <option value={0}>Female</option>
-          </select>
+      {/* Symptoms */}
+      <fieldset>
+        <legend className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-stone-600">
+          Symptoms
+        </legend>
+        <div className="space-y-3">
+          <div>
+            <label className="mb-1 block text-xs text-stone-500">
+              Chest Pain Type
+            </label>
+            <select
+              value={form.cp}
+              onChange={(e) => updateField("cp", Number(e.target.value))}
+              className={inputClass}
+            >
+              {CP_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="mb-1 block text-xs text-stone-500">
+                Exercise Angina
+              </label>
+              <select
+                value={form.exang}
+                onChange={(e) => updateField("exang", Number(e.target.value))}
+                className={inputClass}
+              >
+                <option value={0}>No</option>
+                <option value={1}>Yes</option>
+              </select>
+            </div>
+            <div>
+              <label className="mb-1 block text-xs text-stone-500">
+                Fasting BS &gt; 120
+              </label>
+              <select
+                value={form.fbs}
+                onChange={(e) => updateField("fbs", Number(e.target.value))}
+                className={inputClass}
+              >
+                <option value={0}>No</option>
+                <option value={1}>Yes</option>
+              </select>
+            </div>
+          </div>
         </div>
+      </fieldset>
 
-        {/* Chest Pain Type */}
-        <div className="col-span-2">
-          <label className="mb-1 block text-xs font-medium text-slate-400">
-            Chest Pain Type
-          </label>
-          <select
-            value={form.cp}
-            onChange={(e) => updateField("cp", Number(e.target.value))}
-            className="w-full rounded-lg border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
-          >
-            {CP_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
+      {/* Vitals */}
+      <fieldset>
+        <legend className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-stone-600">
+          Vitals &amp; Labs
+        </legend>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="mb-1 block text-xs text-stone-500">
+              Resting BP
+              <span className="ml-1 text-stone-700">mmHg</span>
+            </label>
+            <input
+              type="number"
+              min={90}
+              max={200}
+              value={form.trestbps}
+              onChange={(e) => updateField("trestbps", Number(e.target.value))}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs text-stone-500">
+              Cholesterol
+              <span className="ml-1 text-stone-700">mg/dl</span>
+            </label>
+            <input
+              type="number"
+              min={100}
+              max={600}
+              value={form.chol}
+              onChange={(e) => updateField("chol", Number(e.target.value))}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs text-stone-500">
+              Max Heart Rate
+              <span className="ml-1 text-stone-700">bpm</span>
+            </label>
+            <input
+              type="number"
+              min={60}
+              max={220}
+              value={form.thalach}
+              onChange={(e) => updateField("thalach", Number(e.target.value))}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs text-stone-500">
+              Resting ECG
+            </label>
+            <select
+              value={form.restecg}
+              onChange={(e) => updateField("restecg", Number(e.target.value))}
+              className={inputClass}
+            >
+              {RESTECG_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
+      </fieldset>
 
-        {/* Resting BP */}
-        <div>
-          <label className="mb-1 block text-xs font-medium text-slate-400">
-            Resting BP (mmHg)
-          </label>
-          <input
-            type="number"
-            min={90}
-            max={200}
-            value={form.trestbps}
-            onChange={(e) => updateField("trestbps", Number(e.target.value))}
-            className="w-full rounded-lg border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
-          />
+      {/* ECG Details */}
+      <fieldset>
+        <legend className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-stone-600">
+          ECG &amp; Vessel Data
+        </legend>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="mb-1 block text-xs text-stone-500">
+              ST Depression
+            </label>
+            <input
+              type="number"
+              min={0}
+              max={6}
+              step={0.1}
+              value={form.oldpeak}
+              onChange={(e) => updateField("oldpeak", Number(e.target.value))}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs text-stone-500">
+              ST Slope
+            </label>
+            <select
+              value={form.slope}
+              onChange={(e) => updateField("slope", Number(e.target.value))}
+              className={inputClass}
+            >
+              {SLOPE_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="mb-1 block text-xs text-stone-500">
+              Major Vessels
+              <span className="ml-1 text-stone-700">0-3</span>
+            </label>
+            <select
+              value={form.ca}
+              onChange={(e) => updateField("ca", Number(e.target.value))}
+              className={inputClass}
+            >
+              {[0, 1, 2, 3].map((v) => (
+                <option key={v} value={v}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="mb-1 block text-xs text-stone-500">
+              Thalassemia
+            </label>
+            <select
+              value={form.thal}
+              onChange={(e) => updateField("thal", Number(e.target.value))}
+              className={inputClass}
+            >
+              {THAL_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
-
-        {/* Cholesterol */}
-        <div>
-          <label className="mb-1 block text-xs font-medium text-slate-400">
-            Cholesterol (mg/dl)
-          </label>
-          <input
-            type="number"
-            min={100}
-            max={600}
-            value={form.chol}
-            onChange={(e) => updateField("chol", Number(e.target.value))}
-            className="w-full rounded-lg border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
-          />
-        </div>
-
-        {/* Fasting Blood Sugar */}
-        <div>
-          <label className="mb-1 block text-xs font-medium text-slate-400">
-            Fasting Blood Sugar &gt; 120
-          </label>
-          <select
-            value={form.fbs}
-            onChange={(e) => updateField("fbs", Number(e.target.value))}
-            className="w-full rounded-lg border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
-          >
-            <option value={0}>No</option>
-            <option value={1}>Yes</option>
-          </select>
-        </div>
-
-        {/* Resting ECG */}
-        <div>
-          <label className="mb-1 block text-xs font-medium text-slate-400">
-            Resting ECG
-          </label>
-          <select
-            value={form.restecg}
-            onChange={(e) => updateField("restecg", Number(e.target.value))}
-            className="w-full rounded-lg border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
-          >
-            {RESTECG_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Max Heart Rate */}
-        <div>
-          <label className="mb-1 block text-xs font-medium text-slate-400">
-            Max Heart Rate (bpm)
-          </label>
-          <input
-            type="number"
-            min={60}
-            max={220}
-            value={form.thalach}
-            onChange={(e) => updateField("thalach", Number(e.target.value))}
-            className="w-full rounded-lg border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
-          />
-        </div>
-
-        {/* Exercise Angina */}
-        <div>
-          <label className="mb-1 block text-xs font-medium text-slate-400">
-            Exercise Induced Angina
-          </label>
-          <select
-            value={form.exang}
-            onChange={(e) => updateField("exang", Number(e.target.value))}
-            className="w-full rounded-lg border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
-          >
-            <option value={0}>No</option>
-            <option value={1}>Yes</option>
-          </select>
-        </div>
-
-        {/* ST Depression */}
-        <div>
-          <label className="mb-1 block text-xs font-medium text-slate-400">
-            ST Depression (oldpeak)
-          </label>
-          <input
-            type="number"
-            min={0}
-            max={6}
-            step={0.1}
-            value={form.oldpeak}
-            onChange={(e) => updateField("oldpeak", Number(e.target.value))}
-            className="w-full rounded-lg border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
-          />
-        </div>
-
-        {/* ST Slope */}
-        <div>
-          <label className="mb-1 block text-xs font-medium text-slate-400">
-            ST Slope
-          </label>
-          <select
-            value={form.slope}
-            onChange={(e) => updateField("slope", Number(e.target.value))}
-            className="w-full rounded-lg border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
-          >
-            {SLOPE_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Major Vessels */}
-        <div>
-          <label className="mb-1 block text-xs font-medium text-slate-400">
-            Major Vessels (0-3)
-          </label>
-          <select
-            value={form.ca}
-            onChange={(e) => updateField("ca", Number(e.target.value))}
-            className="w-full rounded-lg border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
-          >
-            {[0, 1, 2, 3].map((v) => (
-              <option key={v} value={v}>
-                {v}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Thalassemia */}
-        <div>
-          <label className="mb-1 block text-xs font-medium text-slate-400">
-            Thalassemia
-          </label>
-          <select
-            value={form.thal}
-            onChange={(e) => updateField("thal", Number(e.target.value))}
-            className="w-full rounded-lg border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
-          >
-            {THAL_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
+      </fieldset>
 
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-2 w-full rounded-xl bg-rose-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-600/20 transition-all hover:bg-rose-500 hover:shadow-rose-500/30 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isLoading ? (
           <span className="flex items-center justify-center gap-2">
@@ -307,7 +320,7 @@ export function PatientForm({
             Analyzing...
           </span>
         ) : (
-          "Predict Heart Disease Risk"
+          "Run Prediction"
         )}
       </button>
     </form>
